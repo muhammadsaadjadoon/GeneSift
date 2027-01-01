@@ -8,7 +8,7 @@
 
 **Feature selection for tables with many thousand columns and a few hundred rows. Six methods, compared by score and by stability, and a short list that is backed by statistics.**
 
-[![CI](https://github.com/muhammadsaadjadoon/genesift/actions/workflows/ci.yml/badge.svg)](https://github.com/muhammadsaadjadoon/genesift/actions/workflows/ci.yml)
+[![CI](https://github.com/muhammadsaadjadoon/GeneSift/actions/workflows/ci.yml/badge.svg)](https://github.com/muhammadsaadjadoon/GeneSift/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
@@ -17,7 +17,7 @@
 
 [Quick start](#quick-start) · [Tour](#tour) · [Results](#results) · [How it works](#how-it-works) · [The mistake](#the-mistake-it-avoids) · [API](#api)
 
-<img src="docs/screenshots/01-front.png" alt="GeneSift front page: every dot is one of 20,243 genes" width="100%">
+<img src="docs/screenshots/readme-feature.png" alt="GeneSift: 20,243 genes, twelve are enough" width="100%">
 
 </div>
 
@@ -36,8 +36,8 @@ GeneSift answers three questions:
 **You need** [Python 3.11 or newer](https://www.python.org/downloads/) and [Node.js LTS](https://nodejs.org) (22.22 or newer).
 
 ```bash
-git clone https://github.com/muhammadsaadjadoon/genesift.git
-cd genesift
+git clone https://github.com/muhammadsaadjadoon/GeneSift.git
+cd GeneSift
 python run.py
 ```
 
@@ -45,7 +45,7 @@ On Windows you can also double-click `start_windows.bat`. In VS Code, press `Ctr
 
 The first start creates its own environment, installs the packages and builds the web app. That takes a few minutes. After that it starts in seconds at **http://localhost:8000**.
 
-The first start creates everything by itself. Three studies are ready to explore, and your own table takes one to three minutes.
+Three studies are ready to explore, and your own table takes one to three minutes.
 
 ## Tour
 
@@ -71,6 +71,30 @@ The dots never change, only their places do. You can follow one gene from the ov
 ### The proof
 
 ![Twelve genes in every patient, and the tests next to them](docs/screenshots/06-proof.png)
+
+### Every dot is a gene
+
+![All 20,243 genes as coloured dots, one colour for each of the five cancers](docs/screenshots/readme-dots.png)
+
+**Measured in 500 tumours.** GeneSift finds the few genes that tell five cancers apart, and shows why you can rely on them.
+
+### Ask again, and the list changes
+
+![How often each gene returned in 20 splits, against its rank by p-value](docs/screenshots/readme-stability.png)
+
+**The score was fine every time. Only the genes were different.** Stability shows which names come back when the patients change.
+
+### Studies
+
+![Three ready studies: five tumour types, aggressive prostate cancer and a planted signal](docs/screenshots/readme-studies.png)
+
+**20,243 genes become 12.** Each study shows its score, its stability, and how it did on locked samples.
+
+### Your own table
+
+![What are you looking for: choose the column with the class and name the study](docs/screenshots/readme-new-study.png)
+
+**One question to start.** Choose the column with the class, name the study, and GeneSift does the rest.
 
 <details>
 <summary><b>More screens</b></summary>
