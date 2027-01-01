@@ -19,8 +19,8 @@ from genesift.engine.score import adjust, balanced, classify, compare, stability
 
 @pytest.fixture(scope="module")
 def small():
-    """300 samples, 1,500 features, 6 of them real."""
-    return invent(seed=3, n=300, p=1500, real=10)
+    """300 samples, 1,500 features, 10 of them real."""
+    return invent(seed=4, n=300, p=1500, real=10)
 
 
 @pytest.fixture(scope="module")
@@ -131,7 +131,7 @@ def test_locked_samples_stay_locked(small):
     """Spoil the locked samples. Only the last step may notice."""
     r = np.random.default_rng(lab.SEED)
     shut = lab.deal(small.y, 5, r) == 0
-    other = invent(seed=3, n=300, p=1500, real=10)
+    other = invent(seed=4, n=300, p=1500, real=10)
     other.X = other.X.copy()
     other.X[shut] = np.random.default_rng(9).normal(size=other.X[shut].shape)
     a, b = lab.run(small), lab.run(other)
